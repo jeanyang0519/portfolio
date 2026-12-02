@@ -21,9 +21,6 @@ export default function Journey() {
           spoiler: nothing went according to plan
         </h3>
       </div>
-      {/* Vertical timeline line */}
-      <div className="absolute left-1/2 top-55 bottom-12 w-1 bg-white z-10 hidden sm:block transform -translate-x-1/2" />
-
       {/* Events */}
       <div className="relative z-20 max-w-5xl mx-auto flex flex-col gap-20">
         {timelineEvents.map((event, index) => {
@@ -39,7 +36,12 @@ export default function Journey() {
               className={`relative w-full flex flex-col items-center md:items-${isLeft ? 'start' : 'end'} text-left`}
             >
               {/* Dot */}
-              <div className="absolute left-1/2 transform -translate-x-1/2 bg-white h-4 w-4 hidden sm:block rounded-full z-20 top-1" />
+              <div className="absolute left-1/2 transform -translate-x-1/2 bg-white/50 h-4 w-4 hidden sm:block rounded-full z-20 top-1" />
+
+              {/* Line segment: from below this dot to the top of the next dot, so line and dots never overlap */}
+              {index < timelineEvents.length - 1 && (
+                <div className="absolute left-1/2 transform -translate-x-1/2 bg-white/50 w-1 hidden sm:block top-5 -bottom-[5.25rem]" />
+              )}
 
               {/* Date */}
               <div

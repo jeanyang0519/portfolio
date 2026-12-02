@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from 'react';
 import Hero from './sections/Hero';
 import Projects from './sections/Projects';
 import Journey from './sections/Journey';
-import Contact from './sections/Contact';
+import Header from './sections/Header';
+import Footer from './sections/Footer';
 
 export default function LandingPage() {
   const projectsRef = useRef<HTMLDivElement>(null);
@@ -24,6 +25,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FAFAFA]">
+      <Header />
       <Hero scrollToProjects={scrollToProjects} showScroll={showScroll} />
 
       <div ref={projectsRef}>
@@ -31,7 +33,7 @@ export default function LandingPage() {
       </div>
 
       <Journey />
-      <Contact />
+      <Footer />
     </div>
   );
 }

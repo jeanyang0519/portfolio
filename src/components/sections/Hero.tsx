@@ -47,18 +47,19 @@ export default function Hero({ scrollToProjects, showScroll }: HeroProps) {
           </p>
 
           {showScroll && (
-            <motion.div
+            <motion.button
+              type="button"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1, y: [0, 10, 0] }}
               transition={{ delay: 1, duration: 2, repeat: Infinity }}
-              className="absolute bottom-12 left-1/2 transform -translate-x-1/2 cursor-pointer"
+              className="absolute bottom-12 left-1/2 transform -translate-x-1/2 cursor-pointer rounded-lg px-3 py-1 focus-visible:outline-2 focus-visible:outline-white"
               onClick={scrollToProjects}
             >
-              <div className="flex flex-col items-center">
-                <p className="quicksand-font text-white">Scroll to explore</p>
-                <ArrowDown className="text-white" size={24} />
-              </div>
-            </motion.div>
+              <span className="flex flex-col items-center">
+                <span className="quicksand-font text-white">Scroll to explore</span>
+                <ArrowDown className="text-white" size={24} aria-hidden="true" />
+              </span>
+            </motion.button>
           )}
         </motion.div>
       </div>

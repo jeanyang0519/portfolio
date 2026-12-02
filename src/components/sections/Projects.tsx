@@ -20,8 +20,8 @@ export default function Projects() {
           My Projects
         </h2>
 
-        {/* Projects Grid */}
-        <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 mt-20">
+        {/* Projects Stack */}
+        <div className="flex flex-col gap-8 max-w-3xl mx-auto mt-20">
           {projectData.map((project, index) => (
             <motion.div
             key={project.id}
@@ -29,7 +29,7 @@ export default function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, delay: index * 0.1 }}
-            className="relative bg-white/70 hover:bg-white/90 rounded-xl shadow-lg p-6 flex flex-col justify-between"
+            className="relative bg-white/70 hover:bg-white/90 rounded-xl shadow-lg p-6 flex flex-col sm:flex-row sm:items-center gap-6"
           >
               {/* New Badge */}
               {project.id === 'anime-rec' && (
@@ -38,10 +38,12 @@ export default function Projects() {
               <img
                 src={project.imageSrc}
                 alt={project.title}
-                className="w-24 h-24 object-contain mx-auto mb-4"
+                className="w-24 h-24 sm:w-32 sm:h-32 object-contain mx-auto sm:mx-0 shrink-0"
               />
 
-              <h3 className="text-lg font-semibold text-green-700 mb-2 text-center">
+              <div className="flex-1 flex flex-col">
+
+              <h3 className="text-lg font-semibold text-green-700 mb-2 text-center sm:text-left">
                 {project.title}
               </h3>
 
@@ -50,7 +52,7 @@ export default function Projects() {
               </p>
 
               {/* Tech Badges */}
-              <div className="flex flex-wrap justify-center gap-2 mb-4">
+              <div className="flex flex-wrap justify-center sm:justify-start gap-2 mb-4">
                 {project.technologies.slice(0, 3).map((tech) => (
                   <span
                     key={tech}
@@ -67,7 +69,7 @@ export default function Projects() {
               </div>
 
               {/* Links */}
-              <div className="flex justify-center gap-4 text-sm font-medium">
+              <div className="flex justify-center sm:justify-start gap-4 text-sm font-medium">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
@@ -86,6 +88,7 @@ export default function Projects() {
                 >
                   GitHub
                 </a>
+              </div>
               </div>
             </motion.div>
           ))}

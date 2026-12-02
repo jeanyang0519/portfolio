@@ -60,4 +60,11 @@ export const timelineEvents = [
     title: 'Denver Arc Begins: Still Debugging, Just with Better Views',
     description: 'Coding from a mile high and occasionally questioning reality.',
   },
+  {
+    id: 10,
+    date: '2026',
+    title: 'LA Chapter: New Project, New Coast',
+    description:
+      'Packed up the mountain views for palm trees and a brand-new project. Still debugging, now with sunscreen.',
+  },
 ];
